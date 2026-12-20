@@ -8,7 +8,7 @@
     "key": "sandy",
     "title": "San d'Orian Tank",
     "color": "LightRed",
-    "model": 482,
+    "model": 218,
     "name": "adonis_hm_sandy"
   },
   {
@@ -20,7 +20,7 @@
     "key": "windy",
     "title": "Windurst Tank",
     "color": "ArmyGreen",
-    "model": 483,
+    "model": 474,
     "name": "adonis_hm_windy"
   },
   {
@@ -32,7 +32,7 @@
     "key": "bastok",
     "title": "Bastok Tank",
     "color": "NavyBlue",
-    "model": 484,
+    "model": 513,
     "name": "adonis_hm_bastok"
   },
   {
@@ -44,7 +44,7 @@
     "key": "jeuno",
     "title": "Jeuno Tank",
     "color": "Beige",
-    "model": 485,
+    "model": 514,
     "name": "adonis_hm_jeuno"
   },
   {
@@ -56,7 +56,7 @@
     "key": "worker",
     "title": "Worker's Tank",
     "color": "DarkGrey",
-    "model": 486,
+    "model": 515,
     "name": "adonis_hm_worker"
   },
   {
@@ -68,7 +68,7 @@
     "key": "ranger",
     "title": "Ranger's Tank",
     "color": "Olive",
-    "model": 487,
+    "model": 516,
     "name": "adonis_hm_ranger"
   },
   {
@@ -80,7 +80,7 @@
     "key": "summer",
     "title": "Summer Style",
     "color": "Bare",
-    "model": 488,
+    "model": 517,
     "name": "adonis_hm_summer"
   },
   {
@@ -92,7 +92,7 @@
     "key": "sandy",
     "title": "San d'Orian Tank",
     "color": "LightRed",
-    "model": 482,
+    "model": 218,
     "name": "adonis_em_sandy"
   },
   {
@@ -104,7 +104,7 @@
     "key": "windy",
     "title": "Windurst Tank",
     "color": "ArmyGreen",
-    "model": 483,
+    "model": 474,
     "name": "adonis_em_windy"
   },
   {
@@ -116,7 +116,7 @@
     "key": "bastok",
     "title": "Bastok Tank",
     "color": "NavyBlue",
-    "model": 484,
+    "model": 513,
     "name": "adonis_em_bastok"
   },
   {
@@ -128,7 +128,7 @@
     "key": "jeuno",
     "title": "Jeuno Tank",
     "color": "Beige",
-    "model": 485,
+    "model": 514,
     "name": "adonis_em_jeuno"
   },
   {
@@ -140,7 +140,7 @@
     "key": "worker",
     "title": "Worker's Tank",
     "color": "DarkGrey",
-    "model": 486,
+    "model": 515,
     "name": "adonis_em_worker"
   },
   {
@@ -152,7 +152,7 @@
     "key": "ranger",
     "title": "Ranger's Tank",
     "color": "Olive",
-    "model": 487,
+    "model": 516,
     "name": "adonis_em_ranger"
   },
   {
@@ -164,7 +164,7 @@
     "key": "summer",
     "title": "Summer Style",
     "color": "Bare",
-    "model": 488,
+    "model": 517,
     "name": "adonis_em_summer"
   },
   {
@@ -176,7 +176,7 @@
     "key": "sandy",
     "title": "San d'Orian Tank",
     "color": "LightRed",
-    "model": 482,
+    "model": 218,
     "name": "adonis_gl_sandy"
   },
   {
@@ -188,7 +188,7 @@
     "key": "windy",
     "title": "Windurst Tank",
     "color": "ArmyGreen",
-    "model": 483,
+    "model": 474,
     "name": "adonis_gl_windy"
   },
   {
@@ -200,7 +200,7 @@
     "key": "bastok",
     "title": "Bastok Tank",
     "color": "NavyBlue",
-    "model": 484,
+    "model": 513,
     "name": "adonis_gl_bastok"
   },
   {
@@ -212,7 +212,7 @@
     "key": "jeuno",
     "title": "Jeuno Tank",
     "color": "Beige",
-    "model": 485,
+    "model": 514,
     "name": "adonis_gl_jeuno"
   },
   {
@@ -224,7 +224,7 @@
     "key": "worker",
     "title": "Worker's Tank",
     "color": "DarkGrey",
-    "model": 486,
+    "model": 515,
     "name": "adonis_gl_worker"
   },
   {
@@ -236,7 +236,7 @@
     "key": "ranger",
     "title": "Ranger's Tank",
     "color": "Olive",
-    "model": 487,
+    "model": 516,
     "name": "adonis_gl_ranger"
   },
   {
@@ -248,7 +248,7 @@
     "key": "summer",
     "title": "Summer Style",
     "color": "Bare",
-    "model": 488,
+    "model": 517,
     "name": "adonis_gl_summer"
   }
 ]

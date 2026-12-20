@@ -4,7 +4,7 @@ Galka Shade Harness, Shade Harness +1, Sombra Harness and Sombra Harness +1 now 
 
 Custom level 1 fitted tanks and Summer Style for Hume male, Elvaan male and Galka in XI: Forever Offline.
 
-Adonis 0.3.0 is a private playtest targeting Forever v0.4.28 with Ashita v4 and XIPivot. It has 21 equipment items, a wardrobe command and an installer for the Forever Mods page. Its installer detects Altonis and merges the active armor table into the Adonis overlay. Reapply Adonis after changes to Altonis or other armor packs.
+Adonis 0.3.1 is a public playtest targeting Forever v0.4.28 with Ashita v4 and XIPivot. It has 21 equipment items, a wardrobe command and an installer for the Forever Mods page. Its installer detects Altonis and merges the active armor table into the Adonis overlay. Reapply Adonis after changes to Altonis or other armor packs.
 
 ## Installation
 

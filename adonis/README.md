@@ -1,4 +1,4 @@
-# Adonis 0.3.0  |  Private playtest
+# Adonis 0.3.1  |  Public playtest
 
 Galka Shade Harness, Shade Harness +1, Sombra Harness and Sombra Harness +1 now use the Summer Style fit. All four share Galka body model 129. The change is visual only and preserves their existing stats and equipment requirements. Equip any of the four normally. The 21 level 1 wardrobe items remain available through `!adonis`.
 
@@ -7,7 +7,7 @@ For XI Forever Offline v0.4.28 with Ashita v4 and XIPivot. Hume male, Elvaan mal
 ## Install on a test world
 
 1. Finish any pending Altonis or Guardian changes first. Close the game and stop the world. Back up the world. The launcher warns that modded play affects Hardcore and Randomized shields. If you installed the 0.1.0 prototype, discard its items and remove it through Mods first. Its item numbers are different.
-2. In Mods choose Add a mod and select Adonis-0.3.0.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
+2. In Mods choose Add a mod and select Adonis-0.3.1.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
 3. Start the world and use !adonis for help. Leave one free inventory slot. Equip your chosen item in Body. Test with two different colors on screen, check name, stats, run and idle, then zone and relog.
 
 | Command | Item | Finish | Hume | Elvaan | Galka |
@@ -32,6 +32,6 @@ To turn off or remove Adonis, first unequip and discard its items on all charact
 
 ## Build notes
 
-Body models 482 through 488 use separate race-specific paths. Each texture has its own internal name. Hume uses V13 and Elvaan V11. Galka uses the six saved Kade tanks and the DetailBake bare body. The stock racial gilets are unchanged. Race selection is enforced by the claim command and client race masks. The server equipment table has no race column. Avoid GM transfers to unsupported races.
+Body models 218, 474 and 513 through 517 use separate race-specific paths. Each texture has its own internal name. Hume uses V13 and Elvaan V11. Galka uses the six saved Kade tanks and the DetailBake bare body. The stock racial gilets are unchanged. Race selection is enforced by the claim command and client race masks. The server equipment table has no race column. Avoid GM transfers to unsupported races.
 
-Private test build. The installer checks active overlays, file mappings and database slots. Custom NPC looks or scripts using these model numbers can still display these styles. Verified with isolated launcher file operations, a simulated SQL database, local client tables, simulated Altonis changes and LuaJIT mock characters. Live MariaDB, game rendering and multiplayer behavior remain unverified.
+Public test build. The installer checks active overlays, file mappings and database slots. Custom NPC looks or scripts using these model numbers can still display these styles. Verified with isolated launcher file operations, a simulated SQL database, local client tables, simulated Altonis changes and LuaJIT mock characters. Live MariaDB, game rendering and multiplayer behavior remain unverified.

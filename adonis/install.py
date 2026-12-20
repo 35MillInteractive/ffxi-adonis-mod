@@ -17,26 +17,35 @@ STYLES=[
  ("summer","Summer Style","Bare")]
 RACES=[('Hume','hm',1,0),('Elvaan','em',3,2),('Galka','gl',8,6)]
 STATS={1:5,2:5,5:5,**dict.fromkeys(range(8,15),1)}
+BODY_MODELS = (218, 474, 513, 514, 515, 516, 517)
+EARLY_BODY_BASES = {'hm': 7368, 'em': 13720, 'gl': 26648}
+
 def catalog():
     for index,(race,tag,rid,rom) in enumerate(RACES):
         for k,(key,title,color) in enumerate(STYLES):
             yield dict(id=IDS[7*index+k],race=race,tag=tag,rid=rid,rom=rom,key=key,title=title,
-                       color=color,model=482+k,name=f'adonis_{tag}_{key}')
+                       color=color,model=BODY_MODELS[k],name=f'adonis_{tag}_{key}')
 ITEMS=list(catalog())
 def require(ok,msg):
     if not ok:raise ValueError(msg)
-def paths(game):
+def paths(game, legacy=False):
     v=(game/'VTABLE.DAT').read_bytes()
     f=(game/'FTABLE.DAT').read_bytes()
     counts=Counter(struct.unpack_from('<H',f,i*2)[0] for i,b in enumerate(v) if b==1)
     result={}
-    for a in ITEMS:
-        i=70927+a['rom']*1536+256+a['model']
+    for index, a in enumerate(ITEMS):
+        model = 482 + index % 7 if legacy else a['model']
+        if model < 320:
+            i = EARLY_BODY_BASES[a['tag']] + model
+        else:
+            i = 70927 + a['rom'] * 1536 + 256 + model
         x=struct.unpack_from('<H',f,2*i)[0]
         rel=f'ROM/{x>>7}/{x&127}.DAT'
         require(v[i]==1 and counts[x]==1 and (game/rel).read_bytes()[:4]==('0'+a['tag']+'_').encode(),'Model conflict '+rel)
         result[a['name']]=rel
     require(len(set(result.values()))==21,'Shared model path')
+    if legacy:
+        return result
     # Body model 129 is shared by the Galka Shade and Sombra families.
     shade_id = 26648 + 129
     shade_file = struct.unpack_from('<H', f, 2 * shade_id)[0]
@@ -159,10 +168,26 @@ def db(ctx,remove=False):
     where='itemId IN ('+','.join(map(str,IDS))+')'
     sql=[]
     if not remove:
-        require(not ctx.query('SELECT itemId FROM item_equipment WHERE (slot & 32)<>0 AND MId BETWEEN 482 AND 488 AND NOT ('+where+') LIMIT 1'),'Body IDs in use')
+        models = ','.join(map(str, BODY_MODELS))
+        conflicts = ctx.query(
+            'SELECT itemId, name, MId FROM item_equipment WHERE (slot & 32)<>0 '
+            f'AND MId IN ({models}) AND NOT ({where}) ORDER BY MId LIMIT 7')
+        if conflicts:
+            details = ', '.join(f'{model} ({name}, item {item})' for item, name, model in conflicts)
+            raise ValueError('Occupied Adonis body models: ' + details)
     for name,(cols,wanted) in rows().items():
         columns=','.join(chr(96)+c+chr(96) for c in cols.split(','))
         got={tuple(map(str,row)) for row in ctx.query(f'SELECT {columns} FROM {name} WHERE {where}')}
+        if name == 'item_equipment':
+            for index, row in enumerate(wanted):
+                old_model = 482 + index % 7
+                old = tuple(map(str, (*row[:5], old_model, *row[6:])))
+                if old in got:
+                    got.remove(old)
+                    got.add(tuple(map(str, row)))
+                    if not remove:
+                        sql.append(f"UPDATE item_equipment SET MId={row[5]} WHERE itemId={row[0]} "
+                                   f"AND name={val(row[1])} AND MId={old_model};")
         require(got<={tuple(map(str,row)) for row in wanted},'Unrelated records in '+name)
         if remove:
             if got:sql.insert(0,f'DELETE FROM {name} WHERE {where};')
@@ -187,6 +212,16 @@ def install(ctx):
             require(ctx.state.get(str(target))==hashlib.sha256(target.read_bytes()).hexdigest(),'File conflict '+str(target))
         ctx.install_file(str(src),str(target))
         pending[str(target)]=hashlib.sha256(target.read_bytes()).hexdigest()
+    # Retire only the previously installed Adonis files under our own overlay.
+    if ctx.state.get('compatibility') and not ctx.state.get('remapped'):
+        for rel in paths(Path(ctx.game_dir), legacy=True).values():
+            old = dest / rel
+            if str(old) in ctx.journal and old.exists():
+                require(old.resolve() == old.absolute() and
+                        ctx.state.get(str(old)) == hashlib.sha256(old.read_bytes()).hexdigest(),
+                        'Edited legacy overlay file: ' + str(old))
+                ctx.backup_file(str(old))
+                old.unlink()
     for key,rel in models.items():
         src=home/'models'/(key+'.DAT')
         require(hashlib.sha256(src.read_bytes()).hexdigest()==manifest[key],'Model damaged '+key)
@@ -202,7 +237,7 @@ def install(ctx):
         source,stamp=report[rel]
         require(hashlib.sha256(Path(source).read_bytes()).hexdigest()==stamp,'Armor changed during install. Please retry.')
     sync(ctx,ash,original,True)
-    ctx.state.update(pending,compatibility=report)
+    ctx.state.update(pending,compatibility=report,remapped=True)
     ctx.log('Adonis verified and enabled. Reapply Adonis last after any Altonis or armor pack change.')
 update=reapply=install
 def remove(ctx):
