@@ -37,6 +37,15 @@ def paths(game):
         require(v[i]==1 and counts[x]==1 and (game/rel).read_bytes()[:4]==('0'+a['tag']+'_').encode(),'Model conflict '+rel)
         result[a['name']]=rel
     require(len(set(result.values()))==21,'Shared model path')
+    # Body model 129 is shared by the Galka Shade and Sombra families.
+    shade_id = 26648 + 129
+    shade_file = struct.unpack_from('<H', f, 2 * shade_id)[0]
+    shade_path = 'ROM/145/40.DAT'
+    require(v[shade_id] == 1 and shade_file == 145 * 128 + 40
+            and counts[shade_file] == 1 and shade_path not in result.values(),
+            'Unexpected Galka harness mapping')
+    require((game / shade_path).read_bytes()[:4] == b'0gl_', 'Galka harness data mismatch')
+    result['adonis_gl_shade'] = shade_path
     return result
 def offset(i):return (i-10240)*SIZE
 def record(data,i):
@@ -202,4 +211,3 @@ def remove(ctx):
     sql=db(ctx,True)
     sync(ctx,ash,original,False)
     if sql:ctx.sql(sql)
-

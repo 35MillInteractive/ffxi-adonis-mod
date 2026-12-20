@@ -1,8 +1,8 @@
 {
   "id": "adonis",
   "name": "Adonis",
-  "version": "0.2.0",
-  "description": "21 level 1 body items. Use !adonis. Detects Altonis and sets up XIPivot. Reapply Adonis last after changing Altonis or HD packs.",
+  "version": "0.3.0",
+  "description": "21 level 1 items plus a Summer Style fit for Galka Shade and Sombra Harnesses, including +1. Use !adonis. Reapply Adonis last after Altonis or HD pack updates.",
   "supports": [
     "v0.4.28"
   ],

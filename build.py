@@ -34,9 +34,9 @@ for a in ITEMS:
     (home/'models'/(a['name']+'.DAT')).write_bytes(model)
     manifest[a['name']]=hashlib.sha256(model).hexdigest()
 assert len(set(manifest.values()))==21
+shade = home / 'models/adonis_gl_shade.DAT'
+manifest['adonis_gl_shade'] = hashlib.sha256(shade.read_bytes()).hexdigest()
 (home/'models.json').write_text(json.dumps(manifest,indent=2))
 (root/'catalog.json').write_text(json.dumps(ITEMS,indent=2))
-with zipfile.ZipFile(root/'Adonis-0.2.0.zip','w',zipfile.ZIP_DEFLATED) as z:
-    for p in sorted(home.rglob('*')):
-        if p.is_file() and p.suffix in ('.lua','.py','.md','.json','.DAT'):z.write(p,p.relative_to(home))
-print('Packed',len(manifest))
+from package import package
+package(root)

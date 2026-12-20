@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.2.0.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.0.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
@@ -41,8 +41,8 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
         if state!='absent':
             manifest=t/'mods/altonis/mod.json'
             manifest.parent.mkdir(exist_ok=True)
-            manifest.write_text(json.dumps(dict(id='altonis',name='Altonis',version='6.3.4',supports=['v0.4.28'],install='install.py')))
-            launcher_mods.save_registry(str(t),{'mods':{'altonis':dict(enabled=state!='off',applied_for='v0.4.28' if state!='pending' else 'v0.4.27',installed_version='6.3.4')}})
+            manifest.write_text(json.dumps(dict(id='altonis',name='Altonis',version='6.3.5',supports=['v0.4.28'],install='install.py')))
+            launcher_mods.save_registry(str(t),{'mods':{'altonis':dict(enabled=state!='off',applied_for='v0.4.28' if state!='pending' else 'v0.4.27',installed_version='6.3.5')}})
     def order(names):
         launcher_hd.write_overlays(str(ash),names)
     def check(names):
@@ -70,6 +70,13 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     blocked(lambda:a.install(ctx('install')))
     order(['altonis/world','lower'])
     c=ctx('install')
+    shade_path = 'ROM/145/40.DAT'
+    order(['altonis/world', 'lower', 'conflict'])
+    conflict = target / 'conflict' / shade_path
+    conflict.parent.mkdir(parents=True)
+    conflict.write_bytes(b'other pack')
+    blocked(lambda: a.install(c))
+    order(['altonis/world', 'lower'])
     db.execute('insert into item_equipment (itemId,slot,MId) values (5,32,482)')
     blocked(lambda:a.install(c))
     db.execute('delete from item_equipment')
@@ -77,9 +84,12 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     blocked(lambda:a.install(c))
     db.execute('delete from item_basic')
     a.install(c);c.finish()
-    assert len(c.touched)==25 and str(ini) in c.touched
+    assert len(c.touched)==26 and str(ini) in c.touched
     check(['Adonis','altonis/world','lower'])
     assert lower.read_bytes()==sample
+    installed_shade = target / 'Adonis' / shade_path
+    assert installed_shade.read_bytes() == (home / 'models/adonis_gl_shade.DAT').read_bytes()
+    assert len(a.ITEMS) == 21
     protected=launcher_client.forever_files(str(kit),str(g))
     assert launcher_hd.hide_files(str(ash),protected,str(t))==0
     order(['altonis/world','Adonis','lower','extra'])
@@ -160,4 +170,3 @@ end
     if err:raise ValueError(lib.lua_tolstring(L,-1,None))
     lib.lua_close(L)
     print('LuaJIT command checks passed on mock characters for all eight races')
-
