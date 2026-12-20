@@ -1,0 +1,35 @@
+# Adonis 0.2.0  |  Private playtest
+
+For XI Forever Offline v0.4.28 with Ashita v4 and XIPivot. Hume male, Elvaan male and Galka each get seven distinct Rare/Ex body items. Level 1, all 22 standard jobs, DEF 5, HP +5, MP +5 and STR, DEX, VIT, AGI, INT, MND and CHR +1 each. Each uses the same shirt icon. The command grants a free item for your race. There is no nation, rank or job restriction.
+
+## Install on a test world
+
+1. Finish any pending Altonis or Guardian changes first. Close the game and stop the world. Back up the world. The launcher warns that modded play affects Hardcore and Randomized shields. If you installed the 0.1.0 prototype, discard its items and remove it through Mods first. Its item numbers are different.
+2. In Mods choose Add a mod and select Adonis-0.2.0.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
+3. Start the world and use !adonis for help. Leave one free inventory slot. Equip your chosen item in Body. Test with two different colors on screen, check name, stats, run and idle, then zone and relog.
+
+| Command | Item | Finish | Hume | Elvaan | Galka |
+|---|---|---|---:|---:|---:|
+| !adonis sandy | San d'Orian Tank | Light red | 10374 | 10381 | 10853 |
+| !adonis windy | Windurst Tank | Army green | 10375 | 10386 | 10854 |
+| !adonis bastok | Bastok Tank | Navy blue | 10376 | 10387 | 10855 |
+| !adonis jeuno | Jeuno Tank | Beige | 10377 | 10388 | 10856 |
+| !adonis worker | Worker's Tank | Dark grey | 10378 | 10389 | 10857 |
+| !adonis ranger | Ranger's Tank | Olive | 10379 | 10390 | 10858 |
+| !adonis summer | Summer Style | Bare | 10380 | 10391 | 10859 |
+
+## Updates and removal
+
+Adonis checks the launcher registry and active XIPivot list at install and reapply. If Altonis is on, its English world armor table must be active and win over other packs supplying that table. If Altonis is absent or off, the installer uses the winning pack for each language or the game copy. A pending Altonis change, inconsistent pack list or occupied item or model slot stops installation. Fix the reported conflict, then reapply Adonis. Leave Altonis enabled if you want its content.
+
+XIPivot reads whole tables. Adonis generates ROM/118/109.DAT and ROM/0/7.DAT in its own overlay from the current sources and places itself first. It preserves other entries in order. Item titles are English in both languages. The older 0.1.0 tables conflicted with Forever's HD cleanup.
+
+**Reapply Adonis last in Mods after installing, updating, switching stages, disabling or removing Altonis, and after changing other armor packs.** Do this before Play. The launcher does not notify Adonis whenever other mods change. A stale merged table could hide edits or show obsolete names. Never distribute generated overlays.
+
+To turn off or remove Adonis, first unequip and discard its items on all characters and clear deliveries. Stop the world, then use Mods. The script removes only its own entry from the current pack list. Removal stops if Adonis items remain in inventory or delivery records.
+
+## Build notes
+
+Body models 482 through 488 use separate race-specific paths. Each texture has its own internal name. Hume uses V13 and Elvaan V11. Galka uses the six saved Kade tanks and the DetailBake bare body. The stock racial gilets are unchanged. Race selection is enforced by the claim command and client race masks. The server equipment table has no race column. Avoid GM transfers to unsupported races.
+
+Private test build. The installer checks active overlays, file mappings and database slots. Custom NPC looks or scripts using these model numbers can still display these styles. Verified with isolated launcher file operations, a simulated SQL database, local client tables, simulated Altonis changes and LuaJIT mock characters. Live MariaDB, game rendering and multiplayer behavior remain unverified.

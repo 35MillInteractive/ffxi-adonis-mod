@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+/Adonis-*.zip
+/SHA256.txt
+/dist/
+/tmp*/
+reapply.request

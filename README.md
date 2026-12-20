@@ -1,0 +1,24 @@
+# Adonis
+
+Custom level 1 fitted tanks and Summer Style for Hume male, Elvaan male and Galka in XI: Forever Offline.
+
+Adonis 0.2.0 is a private playtest targeting Forever v0.4.28 with Ashita v4 and XIPivot. It has 21 equipment items, a wardrobe command and an installer for the Forever Mods page. Its installer detects Altonis and merges the active armor table into the Adonis overlay. Reapply Adonis after changes to Altonis or other armor packs.
+
+## Installation
+
+See the [installation and compatibility guide](adonis/README.md) for requirements, item IDs, commands and the removal procedure.
+
+## Build and test
+
+Python 3 is sufficient to package the checked-in custom models and installer.
+
+```powershell
+python package.py
+python -B test.py
+```
+
+The package command verifies all model hashes before producing the installable ZIP and SHA-256 checksum. The compatibility test uses a local Forever v0.4.28 installation and exercises the launcher in a temporary folder. It defaults to the original development installation path. Set ADONIS_FOREVER_KIT to select a different installation.
+
+build.py is the development asset refresh script for the original sculpting workspace. It expects the Hume V13, Elvaan V11 and Galka source projects adjacent to this project. Normal packaging uses package.py with the committed custom DATs.
+
+Live gameplay validation is pending.

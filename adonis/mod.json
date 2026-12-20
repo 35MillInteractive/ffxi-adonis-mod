@@ -1,0 +1,14 @@
+{
+  "id": "adonis",
+  "name": "Adonis",
+  "version": "0.2.0",
+  "description": "21 level 1 body items. Use !adonis. Detects Altonis and sets up XIPivot. Reapply Adonis last after changing Altonis or HD packs.",
+  "supports": [
+    "v0.4.28"
+  ],
+  "modules": [
+    "adonis"
+  ],
+  "install": "install.py",
+  "database": true
+}
