@@ -162,7 +162,9 @@ def rows():
      [(a['id'],0,a['name'],a['name'],a['title'],6,1,0xf840,0,0) for a in ITEMS]),
     'item_equipment':('itemId,name,level,ilevel,jobs,MId,shieldSize,scriptType,slot,rslot,rslotlook,su_level',
      [(a['id'],a['name'],1,0,4194303,a['model'],0,0,32,0,0,0) for a in ITEMS]),
-    'item_mods':('itemId,modId,value',[(a['id'],m,v) for a in ITEMS for m,v in STATS.items()])}
+    'item_mods':('itemId,modId,value',[(a['id'],m,v) for a in ITEMS for m,v in STATS.items()] +
+        # Forever's EQUIPMENT_ONLY_RACE uses bit zero for Hume male, unlike the client record.
+        [(a['id'],276,1 << (a['rid']-1)) for a in ITEMS])}
 def val(x):return "'"+x.replace("'","''")+"'" if isinstance(x,str) else str(x)
 def db(ctx,remove=False):
     where='itemId IN ('+','.join(map(str,IDS))+')'

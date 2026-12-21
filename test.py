@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.1.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.2.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
@@ -117,6 +117,8 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     assert (target/'Adonis'/en).read_bytes()==old
     check(['altonis/world','Adonis','lower','extra'])
     print('Rollback restored original table and pack order')
+    # Simulate the previous release's unmasked equipment.
+    assert db.execute('delete from item_mods where modId=276').rowcount==21
     c=ctx('reapply')
     a.reapply(c);c.finish()
     check(['Adonis','altonis/world','lower','extra'])
@@ -170,6 +172,12 @@ for race=1,8 do
  assert(p.n==(base and 7 or 0))
 end
 """
+    source=(kit/'server/modules/custom/lua/squad.lua').read_text(encoding='utf-8-sig')
+    branch=source.split("    if action == 'gearlist' then",1)[1].split("    elseif action == 'equip' then",1)[0]
+    race=source[source.index('function squadRaceOnly(info)'):source.index('function squadRaceWhy(info)')]
+    masks=','.join(f'[{i}]={v}' for i,m,v in a.rows()['item_mods'][1] if m==276)
+    code += (root/'test_squad.lua').read_text().replace('-- RACE_CODE',race).replace(
+        '-- LIST_CODE',branch).replace('-- WARDROBE_CODE',(home/'wardrobe.lua').read_text()).replace('-- MASKS',masks)
     err=lib.luaL_loadstring(L,code.encode()) or lib.lua_pcall(L,0,0,0)
     lib.lua_tolstring.restype=C.c_char_p
     if err:raise ValueError(lib.lua_tolstring(L,-1,None))

@@ -28,3 +28,49 @@ xi.module.registerCommand('adonis', {
     end,
 })
 
+
+-- Forever 0.4.28 fills the capped Body list before checking the mate's race.
+-- Supply these ahead of the era pool. The picker and save use mod 276.
+local titles = {"San d'Orian Tank","Windurst Tank","Bastok Tank","Jeuno Tank","Worker's Tank","Ranger's Tank","Summer Style"}
+local masks = {}
+for race, group in pairs(ids) do
+    for _, id in ipairs(group) do masks[id] = 2 ^ (race - 1) end
+end
+
+local function available(id)
+    local info = GetSquadItemInfo(id)
+    return info and info.valid and info.slot == 32 and info.mods and info.mods[276] == masks[id]
+end
+
+if type(squadOwnedFits) == 'function' and type(squadAllGearAllows) == 'function'
+    and type(squadAllGear) == 'function' and type(GetSquadItemInfo) == 'function' then
+    local owned, allows = squadOwnedFits, squadAllGearAllows
+    local prev = xi.adonisGear
+    if prev and owned == prev.list then owned = prev.owned end
+    if prev and allows == prev.check then allows = prev.allows end
+
+    local function list(player, eq, job, level)
+        local base = owned(player, eq, job, level)
+        if eq ~= 5 or level < 1 or not squadAllGear() then return base end
+        local out, seen = {}, {}
+        for _, race in ipairs({1,3,8}) do
+            for index, id in ipairs(ids[race]) do
+                if available(id) then
+                    out[#out+1] = {id=id, level=1, name=titles[index]}
+                    seen[id] = true
+                end
+            end
+        end
+        for _, entry in ipairs(base) do
+            if not seen[entry.id] then out[#out+1] = entry end
+        end
+        return out
+    end
+
+    local function check(player, id)
+        if masks[id] and squadAllGear() then return available(id) end
+        return allows(player, id)
+    end
+    xi.adonisGear = {list=list, check=check, owned=owned, allows=allows}
+    squadOwnedFits, squadAllGearAllows = list, check
+end
