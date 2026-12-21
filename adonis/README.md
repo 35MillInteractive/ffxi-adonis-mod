@@ -1,4 +1,4 @@
-# Adonis 0.3.3  |  Public playtest
+# Adonis 0.3.4  |  Public playtest
 
 Galka Shade Harness, Shade Harness +1, Sombra Harness and Sombra Harness +1 now use the Summer Style fit. All four share Galka body model 129. The change is visual only and preserves their existing stats and equipment requirements. Equip any of the four normally. The 21 level 1 wardrobe items remain available through `!adonis`.
 
@@ -7,7 +7,7 @@ For XI Forever Offline v0.4.28 with Ashita v4 and XIPivot. Hume male, Elvaan mal
 ## Install on a test world
 
 1. Finish any pending Altonis or Guardian changes first. Close the game and stop the world. Back up the world. The launcher warns that modded play affects Hardcore and Randomized shields. If you installed the 0.1.0 prototype, discard its items and remove it through Mods first. Its item numbers are different.
-2. In Mods choose Add a mod and select Adonis-0.3.3.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
+2. In Mods choose Add a mod and select Adonis-0.3.4.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
 3. Start the world and use !adonis for help. Leave one free inventory slot. Equip your chosen item in Body. Test with two different colors on screen, check name, stats, run and idle, then zone and relog.
 
 | Command | Item | Finish | Hume | Elvaan | Galka |
@@ -43,3 +43,7 @@ With **Squad gets all gear** enabled, open **Squad Gear → Body**. Hume men, El
 Update through Mods and restart the world to load the item restrictions and Lua changes. The player command remains `!adonis summer` or `!adonis` followed by sandy, windy, bastok, jeuno, worker or ranger.
 
 Version 0.3.3 refreshes the fast Squad Gear list. If Ashita still sees the original placeholder resources, type `/squadlab off`, reopen Body and click Reload to request the server list. Use `/squadlab on` to restore fast lists. Trading a player's race-specific version cannot unlock a different race's fit.
+
+## 0.3.4 glove fit
+
+All six tanks and Summer Style now leave hands to the Hands slot on all three races. The forearms taper inside cuffs, and the Hume upper chest blends into the collar. Shade and Sombra are unchanged.

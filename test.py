@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.3.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.4.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
