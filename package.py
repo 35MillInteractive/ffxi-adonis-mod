@@ -13,8 +13,8 @@ def package(destination: Path) -> None:
     manifest = json.loads((PAYLOAD / "mod.json").read_text(encoding="utf-8"))
     expected = json.loads((PAYLOAD / "models.json").read_text(encoding="utf-8"))
     names = {p.stem for p in (PAYLOAD / "models").glob("*.DAT")}
-    if len(expected) != 22 or names != set(expected):
-        raise ValueError("The 22 model files do not match models.json")
+    if len(expected) != 52 or names != set(expected):
+        raise ValueError("The 52 model files do not match models.json")
     for name, digest in expected.items():
         actual = hashlib.sha256((PAYLOAD / "models" / f"{name}.DAT").read_bytes()).hexdigest()
         if digest != actual:

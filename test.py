@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.4.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.5.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
@@ -89,9 +89,16 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     a.install(c);c.finish()
     assert db.execute("SELECT count(*) FROM item_equipment WHERE name='occupied' AND MId BETWEEN 482 AND 488").fetchone()==(7,)
     db.execute("DELETE FROM item_equipment WHERE name='occupied'")
-    assert len(c.touched)==26 and str(ini) in c.touched
+    assert len(c.touched)==56 and str(ini) in c.touched
     check(['Adonis','altonis/world','lower'])
     assert lower.read_bytes()==sample
+    for file,key in [(116,'chainmail'),(123,'royal_squire'),(124,'royal_knight'),(127,'beetle')]:
+        installed=target/'Adonis'/f'ROM/56/{file}.DAT'
+        assert installed.read_bytes()==(home/f'models/adonis_gl_{key}.DAT').read_bytes()
+    mapping=a.paths(g)
+    assert len(mapping)==52 and len(set(mapping.values()))==52
+    for name,rel in mapping.items():
+        assert (target/'Adonis'/rel).read_bytes()==(home/'models'/(name+'.DAT')).read_bytes()
     installed_shade = target / 'Adonis' / shade_path
     assert installed_shade.read_bytes() == (home / 'models/adonis_gl_shade.DAT').read_bytes()
     assert len(a.ITEMS) == 21

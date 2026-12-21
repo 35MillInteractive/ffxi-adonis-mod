@@ -46,15 +46,47 @@ def paths(game, legacy=False):
     require(len(set(result.values()))==21,'Shared model path')
     if legacy:
         return result
-    # Body model 129 is shared by the Galka Shade and Sombra families.
-    shade_id = 26648 + 129
-    shade_file = struct.unpack_from('<H', f, 2 * shade_id)[0]
-    shade_path = 'ROM/145/40.DAT'
-    require(v[shade_id] == 1 and shade_file == 145 * 128 + 40
-            and counts[shade_file] == 1 and shade_path not in result.values(),
-            'Unexpected Galka harness mapping')
-    require((game / shade_path).read_bytes()[:4] == b'0gl_', 'Galka harness data mismatch')
-    result['adonis_gl_shade'] = shade_path
+    # Galka visual replacements only. Protect both vanilla mappings and other overlays.
+    for mid,label,folder,file in [
+        (129,'shade',145,40),
+        (5, 'chainmail', 56, 116),
+        (12, 'royal_squire', 56, 123),
+        (13, 'royal_knight', 56, 124),
+        (14, 'darksteel', 56, 125),
+        (15, 'bronze', 56, 126),
+        (16, 'beetle', 56, 127),
+        (26, 'coral_scale', 57, 9),
+        (27, 'gavial', 57, 10),
+        (28, 'scale', 57, 11),
+        (34, 'scorpion', 57, 16),
+        (35, 'demon', 57, 17),
+        (40, 'haubergeon', 57, 22),
+        (41, 'byrnie', 57, 23),
+        (52, 'iron_scale', 119, 43),
+        (53, 'steel_scale', 121, 115),
+        (56, 'coral_harness', 121, 118),
+        (58, 'hauberk', 121, 120),
+        (60, 'dragon_mail', 121, 122),
+        (62, 'crimson_scale', 125, 17),
+        (63, 'adaman', 125, 18),
+        (100, 'hecatomb', 127, 94),
+        (110, 'dragon_harness', 130, 36),
+        (128, 'hydra_harness', 145, 39),
+        (150, 'alumine', 154, 89),
+        (164, 'hydra_haubert', 154, 31),
+        (219, 'cobra', 199, 70),
+        (221, 'iron_ram', 201, 52),
+        (239, 'perle', 249, 13),
+        (328, 'fulad', 272, 20),
+        (336, 'dux', 282, 94),
+    ]:
+        fid=26648+mid if mid<256 else 80719+mid-320
+        x=struct.unpack_from('<H',f,2*fid)[0]
+        rel=f'ROM/{folder}/{file}.DAT'
+        require(v[fid]==1 and x==folder*128+file and counts[x]==1 and rel not in result.values(),
+                'Unexpected Galka mapping '+label)
+        require((game/rel).read_bytes()[:4]==b'0gl_', 'Galka armor data mismatch '+label)
+        result['adonis_gl_'+label]=rel
     return result
 def offset(i):return (i-10240)*SIZE
 def record(data,i):

@@ -1,4 +1,4 @@
-# Adonis 0.3.4  |  Public playtest
+# Adonis 0.3.5  |  Public playtest
 
 Galka Shade Harness, Shade Harness +1, Sombra Harness and Sombra Harness +1 now use the Summer Style fit. All four share Galka body model 129. The change is visual only and preserves their existing stats and equipment requirements. Equip any of the four normally. The 21 level 1 wardrobe items remain available through `!adonis`.
 
@@ -7,7 +7,7 @@ For XI Forever Offline v0.4.28 with Ashita v4 and XIPivot. Hume male, Elvaan mal
 ## Install on a test world
 
 1. Finish any pending Altonis or Guardian changes first. Close the game and stop the world. Back up the world. The launcher warns that modded play affects Hardcore and Randomized shields. If you installed the 0.1.0 prototype, discard its items and remove it through Mods first. Its item numbers are different.
-2. In Mods choose Add a mod and select Adonis-0.3.4.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
+2. In Mods choose Add a mod and select Adonis-0.3.5.zip. Install and enable Adonis. The script adds the XIPivot entry automatically. You can keep Altonis enabled. The launcher manages module loading and backups.
 3. Start the world and use !adonis for help. Leave one free inventory slot. Equip your chosen item in Body. Test with two different colors on screen, check name, stats, run and idle, then zone and relog.
 
 | Command | Item | Finish | Hume | Elvaan | Galka |
@@ -47,3 +47,49 @@ Version 0.3.3 refreshes the fast Squad Gear list. If Ashita still sees the origi
 ## 0.3.4 glove fit
 
 All six tanks and Summer Style now leave hands to the Hands slot on all three races. The forearms taper inside cuffs, and the Hume upper chest blends into the collar. Shade and Sombra are unchanged.
+
+## 0.3.5 Galka armor fits
+
+Equip the existing items normally. Each appearance is shared by all Galka using that model. Item IDs, stats, jobs and levels stay the same.
+
+| Body model | Armor sharing this appearance |
+| --- | --- |
+| 16 | Beetle Harness, Bone Harness, their +1 versions and Healing Harness |
+| 5 | Chainmail, Silver Mail, their +1 versions, Bannaret Mail, Outrider Mail and the two Hexed Haubert records |
+| 12 | Royal Squire's Chainmail including +1 and +2, Iron Ram Chainmail, Banded Mail and Banded Mail +1 |
+| 13 | Royal Knight's Chainmail |
+
+This build gives 30 Galka models sleeveless armor with Summer Style arms. It keeps the Hands slot separate. The original Shade and Sombra fit remains unchanged. The full table below lists one representative name per model. Other items sharing each model get the same look.
+
+| Model | Family | XIPivot path |
+| --- | --- | --- |
+| 5 | Chainmail | ROM/56/116.DAT |
+| 12 | Royal Squire | ROM/56/123.DAT |
+| 13 | Royal Knight | ROM/56/124.DAT |
+| 14 | Darksteel | ROM/56/125.DAT |
+| 15 | Bronze | ROM/56/126.DAT |
+| 16 | Beetle | ROM/56/127.DAT |
+| 26 | Coral Scale | ROM/57/9.DAT |
+| 27 | Gavial | ROM/57/10.DAT |
+| 28 | Scale | ROM/57/11.DAT |
+| 34 | Scorpion | ROM/57/16.DAT |
+| 35 | Demon | ROM/57/17.DAT |
+| 40 | Haubergeon | ROM/57/22.DAT |
+| 41 | Byrnie | ROM/57/23.DAT |
+| 52 | Iron Scale | ROM/119/43.DAT |
+| 53 | Steel Scale | ROM/121/115.DAT |
+| 56 | Coral Harness | ROM/121/118.DAT |
+| 58 | Hauberk | ROM/121/120.DAT |
+| 60 | Dragon Mail | ROM/121/122.DAT |
+| 62 | Crimson Scale | ROM/125/17.DAT |
+| 63 | Adaman | ROM/125/18.DAT |
+| 100 | Hecatomb | ROM/127/94.DAT |
+| 110 | Dragon Harness | ROM/130/36.DAT |
+| 128 | Hydra Harness | ROM/145/39.DAT |
+| 150 | Alumine | ROM/154/89.DAT |
+| 164 | Hydra Haubert | ROM/154/31.DAT |
+| 219 | Cobra | ROM/199/70.DAT |
+| 221 | Iron Ram | ROM/201/52.DAT |
+| 239 | Perle | ROM/249/13.DAT |
+| 328 | Fulad | ROM/272/20.DAT |
+| 336 | Dux | ROM/282/94.DAT |
