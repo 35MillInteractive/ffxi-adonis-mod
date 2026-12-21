@@ -38,12 +38,13 @@ for race, group in pairs(ids) do
 end
 
 local function available(id)
+    if type(GetSquadItemInfo) ~= 'function' then return false end
     local info = GetSquadItemInfo(id)
-    return info and info.valid and info.slot == 32 and info.mods and info.mods[276] == masks[id]
+    return info and info.valid and tonumber(info.slot) == 32 and info.mods and tonumber(info.mods[276]) == masks[id]
 end
 
 if type(squadOwnedFits) == 'function' and type(squadAllGearAllows) == 'function'
-    and type(squadAllGear) == 'function' and type(GetSquadItemInfo) == 'function' then
+    and type(squadAllGear) == 'function' then
     local owned, allows = squadOwnedFits, squadAllGearAllows
     local prev = xi.adonisGear
     if prev and owned == prev.list then owned = prev.owned end
@@ -73,4 +74,29 @@ if type(squadOwnedFits) == 'function' and type(squadAllGearAllows) == 'function'
     end
     xi.adonisGear = {list=list, check=check, owned=owned, allows=allows}
     squadOwnedFits, squadAllGearAllows = list, check
+end
+
+-- The fast menu requests !squadown, bypassing gearlist entirely. Include
+-- virtual choices in its sorted snapshot so the stamp changes and triggers
+-- a new race map even on clients with a saved pre-update cache.
+local lab = SQUAD_GEARLAB
+if lab and type(lab.ownedIds) == 'function' then
+    local original = lab.ownedIds
+    if original == lab.adonisSnapshot then original = lab.adonisOriginal end
+    local function snapshot(player)
+        local base = original(player)
+        if lab.mode(player) ~= 'all' then return base end
+        local out, seen = {}, {}
+        for _, id in ipairs(base) do
+            out[#out+1] = id
+            seen[id] = true
+        end
+        for id in pairs(masks) do
+            if not seen[id] and available(id) then out[#out+1] = id end
+        end
+        table.sort(out)
+        return out
+    end
+    lab.adonisOriginal, lab.adonisSnapshot = original, snapshot
+    lab.ownedIds = snapshot
 end

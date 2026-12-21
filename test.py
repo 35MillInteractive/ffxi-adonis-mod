@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.2.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.3.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
@@ -178,6 +178,16 @@ end
     masks=','.join(f'[{i}]={v}' for i,m,v in a.rows()['item_mods'][1] if m==276)
     code += (root/'test_squad.lua').read_text().replace('-- RACE_CODE',race).replace(
         '-- LIST_CODE',branch).replace('-- WARDROBE_CODE',(home/'wardrobe.lua').read_text()).replace('-- MASKS',masks)
+    lab=(kit/'server/modules/custom/lua/squad_owned.lua').read_text(encoding='utf-8-sig')
+    menu=(kit/'Ashita/addons/servermenu/squadkeep.lua').read_text(encoding='utf-8-sig')
+    resources=[]
+    overlay=a.table((g/en).read_bytes(),False)
+    for item in a.ITEMS:
+        rec=a.record(overlay,item['id'])
+        level,slots,_,jobs=a.struct.unpack_from('<HHHxxI',rec,16)
+        resources.append(f"[{item['id']}]={{Level={level},Slots={slots},Jobs={jobs},Name={{\"{item['title']}\"}}}}")
+    code += (root/'test_cache.lua').read_text().replace('-- SERVER',lab).replace(
+        '-- MENU',menu).replace('-- HOOK',(home/'wardrobe.lua').read_text()).replace('-- RESOURCES',','.join(resources))
     err=lib.luaL_loadstring(L,code.encode()) or lib.lua_pcall(L,0,0,0)
     lib.lua_tolstring.restype=C.c_char_p
     if err:raise ValueError(lib.lua_tolstring(L,-1,None))

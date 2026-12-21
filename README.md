@@ -4,7 +4,7 @@ Galka Shade Harness, Shade Harness +1, Sombra Harness and Sombra Harness +1 now 
 
 Custom level 1 fitted tanks and Summer Style for Hume male, Elvaan male and Galka in XI: Forever Offline.
 
-Adonis 0.3.2 is a public playtest targeting Forever v0.4.28 with Ashita v4 and XIPivot. It has 21 equipment items, a wardrobe command and an installer for the Forever Mods page. Its installer detects Altonis and merges the active armor table into the Adonis overlay. Reapply Adonis after changes to Altonis or other armor packs.
+Adonis 0.3.3 is a public playtest targeting Forever v0.4.28 with Ashita v4 and XIPivot. It has 21 equipment items, a wardrobe command and an installer for the Forever Mods page. Its installer detects Altonis and merges the active armor table into the Adonis overlay. Reapply Adonis after changes to Altonis or other armor packs.
 
 ## Installation
 
@@ -30,3 +30,5 @@ Live gameplay validation is pending.
 With **Squad gets all gear** enabled, open **Squad Gear → Body**. Hume men, Elvaan men and Galka each get six tanks and Summer Style based on the squadmate's race. No inventory claim is needed. Given Gear and individual bags still require the gear. Forever lists granted gear first and caps the list at 150, so very large granted collections can crowd out styles.
 
 Update through Mods and restart the world to load the item restrictions and Lua changes. The player command remains `!adonis summer` or `!adonis` followed by sandy, windy, bastok, jeuno, worker or ranger.
+
+Version 0.3.3 refreshes the fast Squad Gear list. If Ashita still sees the original placeholder resources, type `/squadlab off`, reopen Body and click Reload to request the server list. Use `/squadlab on` to restore fast lists. Trading a player's race-specific version cannot unlock a different race's fit.

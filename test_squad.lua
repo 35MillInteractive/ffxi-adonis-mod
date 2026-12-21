@@ -21,9 +21,12 @@ function levelsFor() return 1 end
 function hasBit(value,n) return math.floor(value/2^n)%2==1 end
 function say(_,msg) lines[#lines+1]=msg end
 -- RACE_CODE
+local delayed=GetSquadItemInfo
+GetSquadItemInfo=nil
 do
 -- WARDROBE_CODE
 end
+GetSquadItemInfo=delayed
 local function picker(mate,arg2)
     local player,charId=p,1
     lines={}
