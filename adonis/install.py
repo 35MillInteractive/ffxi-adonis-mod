@@ -213,6 +213,12 @@ def db(ctx,remove=False):
         columns=','.join(chr(96)+c+chr(96) for c in cols.split(','))
         got={tuple(map(str,row)) for row in ctx.query(f'SELECT {columns} FROM {name} WHERE {where}')}
         if name == 'item_equipment':
+            # Altonis also lets Time Mage wear all-job gear. Same item, one more job.
+            for row in wanted:
+                shared = tuple(map(str, (*row[:4], row[4] | 1 << 23, *row[5:])))
+                if shared in got:
+                    got.remove(shared)
+                    got.add(tuple(map(str, row)))
             for index, row in enumerate(wanted):
                 old_model = 482 + index % 7
                 old = tuple(map(str, (*row[:5], old_model, *row[6:])))
