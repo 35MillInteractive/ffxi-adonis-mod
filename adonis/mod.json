@@ -1,11 +1,13 @@
 {
   "id": "adonis",
   "name": "Adonis",
-  "version": "0.3.6",
+  "version": "0.3.7",
   "description": "21 level 1 styles, 30 sleeveless Galka harness and mail models, and fitted Galka Shade and Sombra. Use !adonis. Reapply Adonis last after other armor packs.",
   "supports": [
     "v0.4.28",
-    "v0.5.7"
+    "v0.5.7",
+    "v0.5.8",
+    "v0.5.9"
   ],
   "modules": [
     "adonis"

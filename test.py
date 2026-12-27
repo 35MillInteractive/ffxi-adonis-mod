@@ -9,7 +9,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
     t=Path(tmp)
     home=t/'mods/adonis'
     import launcher_hd, launcher_client
-    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.5.zip'))=='adonis'
+    assert launcher_mods.add_mod(str(t),str(root/'Adonis-0.3.7.zip'))=='adonis'
     assert not launcher_mods.check_manifest(json.loads((home/'mod.json').read_text()))
     a=mod_runner.load_script(str(home/'install.py'))
     ash=t/'Ashita'
@@ -41,7 +41,7 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
         if state!='absent':
             manifest=t/'mods/altonis/mod.json'
             manifest.parent.mkdir(exist_ok=True)
-            manifest.write_text(json.dumps(dict(id='altonis',name='Altonis',version='6.3.5',supports=['v0.4.28'],install='install.py')))
+            manifest.write_text(json.dumps(dict(id='altonis',name='Altonis',version='6.3.5',supports=['v0.4.27' if state=='waiting' else 'v0.4.28'],install='install.py')))
             launcher_mods.save_registry(str(t),{'mods':{'altonis':dict(enabled=state!='off',applied_for='v0.4.28' if state!='pending' else 'v0.4.27',installed_version='6.3.5')}})
     def order(names):
         launcher_hd.write_overlays(str(ash),names)
@@ -55,6 +55,16 @@ with tempfile.TemporaryDirectory(dir=root) as tmp:
         assert (target/'Adonis'/en).read_bytes()==a.table((g/en).read_bytes(),False)
         c=ctx('remove');a.remove(c);c.put_back_all()
         check(['lower'])
+    # set aside by a Forever update: its armor table stays listed, Adonis builds on it instead of refusing
+    order(['altonis/world','lower'])
+    registry('waiting')
+    c=ctx('install')
+    a.install(c);c.finish()
+    check(['Adonis','altonis/world','lower'])
+    assert (target/'Adonis'/en).read_bytes()==a.table(bytes(sample),False)
+    c=ctx('remove');a.remove(c);c.put_back_all()
+    check(['altonis/world','lower'])
+    order(['lower'])
     registry('pending')
     blocked(lambda:a.install(ctx('install')))
     registry('ok')

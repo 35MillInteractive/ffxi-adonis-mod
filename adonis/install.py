@@ -148,13 +148,13 @@ def inspect_altonis(ctx,root,layers):
     state=lm.status(ctx.kit_dir,ctx.server_dir,'altonis',info,version=ctx.forever_version) if info else 'absent'
     version=entry.get('installed_version') or (info or {}).get('manifest',{}).get('version','')
     ctx.log(f'Adonis detected Altonis {version} ({state})')
-    require(state in ('off','absent','ok') and not (state=='absent' and entry.get('enabled')),
+    require(state in ('off','absent','ok','waiting') and not (state=='absent' and entry.get('enabled')),
             'Finish installing or reapplying Altonis first. Then reapply Adonis.')
     active=[p for p in layers if p.is_relative_to((root/'altonis').resolve())]
     if state=='ok':
         require(len(active)==1 and (active[0]/EN).is_file(),'Altonis is enabled but its world armor table is missing. Reapply Altonis first.')
         require(next(p for p in layers if (p/EN).is_file())==active[0],'A different HD pack masks Altonis armor. Put Altonis above that pack and retry.')
-    else:
+    elif state!='waiting':   # set aside by a Forever update: read whatever armor table the game sees until it returns
         require(not active,'Altonis is inactive but its HD pack is still enabled. Resolve that mismatch first.')
     return dict(status=state,version=version)
 
