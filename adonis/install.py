@@ -278,6 +278,13 @@ def install(ctx):
         require(hashlib.sha256(Path(source).read_bytes()).hexdigest()==stamp,'Armor changed during install. Please retry.')
     sync(ctx,ash,original,True)
     ctx.state.update(pending,compatibility=report,remapped=True)
+    # PLAY updates waiting mods alphabetically, then processes reapply requests.
+    # Let Adonis itself rebuild its tables after Altonis, preserving runner ownership.
+    if report['status']=='waiting' and ctx.action in ('update','install'):
+        marker=home/'reapply.request'
+        require(marker.resolve()==marker.absolute(),'Linked Adonis reapply request')
+        marker.touch(exist_ok=True)
+        ctx.log('Adonis will recheck armor after the other automatic updates.')
     ctx.log('Adonis verified and enabled. Reapply Adonis last after any Altonis or armor pack change.')
 update=reapply=install
 def remove(ctx):
